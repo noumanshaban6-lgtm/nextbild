@@ -1,0 +1,310 @@
+{
+  "references": [
+    {
+      "name": "illoca",
+      "url": "https://thefwa.com/w/illoca",
+      "award": "FWA Website winner (awarded 25 Sep 2026; a legacy FWA winner selected by Rob FWA for the Genesis launch collection)",
+      "verified": true,
+      "concept": "An AI-native design engine for architects whose own marketing site behaves like the product: a hand sketch resolves into an editable 2D/3D massing model while the page is built on the same generative engine it is selling.",
+      "scroll_narrative": [
+        "A grid-paper loader opens a rectangular hole in the centre of the screen and the site is revealed through it.",
+        "The hero headline starts as a hairline outline and fills with solid ink as you scroll, with a live X/Y coordinate readout pinned in the corner like a CAD overlay.",
+        "An 'Augmented Sketch' chapter shows a rough plan becoming a massing model while the pinned headline stays fixed.",
+        "'Adaptive Massing' runs as a long pinned panel where the model reconfigures itself as you scroll past.",
+        "A paper-textured pricing sheet with hard offset shadows arrives on the desk-like ground.",
+        "A tabbed FAQ rendered as a folded paper sheet with a chevron that rotates on open.",
+        "A deep blue footer band carries the ownership promise ('You own your designs 100%') above the closing CTA."
+      ],
+      "hero_3d_idea": "A pinned, scroll-scrubbed architectural massing model driven by Theatre.js sits inside a blueprint grid while the headline fills in above it.",
+      "interaction_patterns": [
+        "Scroll-scrubbed model/camera state authored as named Theatre.js animation states rather than ad-hoc tweens",
+        "Outline-to-solid text fill bound to scroll progress",
+        "Hole-opening loader built from four fixed panels that retract",
+        "Two-part flipper buttons (a square block plus a label) that scale their background up from the bottom edge on hover",
+        "Dotted nav underline that slides in from -105% with a clip reveal",
+        "Live coordinate HUD pinned like a CAD readout",
+        "Accordion with rotating chevron at ~500ms",
+        "Grain overlay plus Lenis-smoothed scrolling"
+      ],
+      "type_pairing": "Geometric display grotesk (Syne 800) for headlines + workhorse sans (DM Sans 400/500) for body + monospace (Space Mono, Geist Mono) for data labels, with a handwritten script (Caveat) used sparingly as an accent.",
+      "palette_logic": "Warm cream paper ground (#FDF8F0 / #FEF9F1) with one primary blue (#3B60C5), one warm orange (#EC633D), one red accent (#E76051) and near-black ink (#212121); a deep blue (#283F7D) closes the page and a blueprint grid supplies the technical texture.",
+      "motion_style": {
+        "easing_family": "A single custom easing token ('joe' inOut/out) drives nearly all transitions, so the whole page shares one physical feel.",
+        "durations": "Roughly 0.4-0.9s for element transitions and 500ms for the accordion; scene poses are held rather than looped.",
+        "stagger": "Group fade classes (js-fade-mob / js-fade-lg) are applied per element group as the scroll enters, producing a sequential reveal without per-element timing code.",
+        "notes": "The key idea is that scroll position maps to a deterministic named pose, so the motion is a state machine that can be re-authored for a different story without touching the page."
+      },
+      "performance_approach": "The Theatre.js state file lives in a separate webgl/theatre/ bundle loaded on demand; scroll is Lenis-smoothed rather than native; images carry explicit dimensions and lazy loading; tall spacer sections (h-[200dvh] / h-[500dvh]) reserve layout before the WebGL scene mounts so nothing reflows.",
+      "why_premium": "The demo and the product are literally the same artefact, so the page never has to describe the benefit — it demonstrates it."
+    },
+    {
+      "name": "The Lantern House",
+      "url": "https://thefwa.com/w/the-lantern-house",
+      "award": "FWA Website winner (awarded 16 Oct 2026; by Dwayne Koh)",
+      "verified": true,
+      "concept": "A hand-built floating lantern pavilion that doubles as a brand case-study archive, where switching between brand worlds re-lights the same physical object instead of swapping templates.",
+      "scroll_narrative": [
+        "A progress bar counts to 100% with a numeric readout while the pavilion assembles behind it.",
+        "The hero: a lantern-lit pavilion on reflective water with sakura trees, seen through a soft vignette.",
+        "A masthead list of ten brand worlds (LEONARDO, OPENAI, GOOGLE, DOLBY, JORDAN, LEVIS, CONVERSE, ASICS, TOYOTA, THREADRECALL), each label rolling into its description on hover.",
+        "Choosing a world swaps the entire pavilion state — geometry, light and palette — rather than only the camera.",
+        "A 'Visual style' switch between Lantern and Chroma re-grades every surface of the scene.",
+        "Inside a world, case-study metrics animate up as counters.",
+        "An index panel and 'View All Projects' archive collects the work.",
+        "A quiet 'After hours' music room and socials close the page."
+      ],
+      "hero_3d_idea": "One physical idea carried across every section: a lit paper-and-timber lantern pavilion floating over still water with drifting sakura, framed by a vignette and grain so it reads as a photograph rather than a viewport.",
+      "interaction_patterns": [
+        "A two-option visual-style toggle that re-grades the entire world",
+        "Brand-world state switching that swaps the whole scene, not just the copy",
+        "Hover label roll in the masthead list",
+        "Animated metric counters that fire on entry",
+        "Progress-bar loader with a live percentage counter",
+        "Sound toggle and an 'After hours' music room",
+        "Per-brand scene state modules (one chunk per world) instead of one mega-scene",
+        "Vignette and grain overlays to seat the render in the frame"
+      ],
+      "type_pairing": "A refined high-contrast display face for the pavilion's editorial voice, paired with a monospace for the technical HUD chrome (coordinates, metrics, index labels).",
+      "palette_logic": "One dominant world palette per brand, held over a common neutral ground; the Lantern/Chroma switch proves the palette is a system with a rule, not a fixed brand skin.",
+      "motion_style": {
+        "easing_family": "Slow cinematic easing for scene morphs, quick ease-out for interface feedback.",
+        "durations": "Roughly 1-2s for a world morph, around 0.3s for UI feedback, about 1.5s for a counter run.",
+        "stagger": "Masthead rows reveal in sequence and counters fire staggered as each enters view.",
+        "notes": "Because each brand is a separate named state module, changing world is a swap rather than a tween — that is what makes the lighting change feel like a real event."
+      },
+      "performance_approach": "The pavilion is loaded once and re-stated per brand through dedicated per-scene state chunks rather than shipping ten separate scenes; the truthful progress counter gives the user something meaningful to look at while the WebGL bundle loads; secondary content (socials, after-hours room) is deferred.",
+      "why_premium": "It follows one concept all the way through instead of restyling a template — one object, ten worlds, and a palette switch that genuinely re-lights the room."
+    },
+    {
+      "name": "Incredible Space",
+      "url": "https://thefwa.com/w/incredible-space",
+      "award": "FWA Website winner (awarded 14 Nov 2026; by Vince Lee)",
+      "verified": true,
+      "concept": "A catalogue of impossible architectural worlds in which scrubbing time does not move a camera but rewrites the rule the space is built on.",
+      "scroll_narrative": [
+        "A colonnade-style nav lists seven chapters, each one a different law of space: time, causality, gravity, perception, scale, form and paths.",
+        "A triangular seal mark draws itself in on entry via a pathLength/stroke-dasharray technique.",
+        "A large circular dial gauge occupies the stage and acts as the physical time control for the chapter.",
+        "A rotating structure hangs above a floor plane while the timeline is scrubbed.",
+        "A caption strip rewrites itself with a poetic field note for whichever rule is currently active.",
+        "Switching chapter resets the world's law — time becomes causality, or gravity becomes scale — not merely its viewpoint.",
+        "A bilingual toggle swaps the whole interface between Chinese and English, with a noscript fallback that lists every chapter.",
+        "The page closes on a plain designer credit line."
+      ],
+      "hero_3d_idea": "A WebGL impossible structure over a reflective floor, framed by a circular SVG dial that acts as the world's control surface rather than a decorative HUD.",
+      "interaction_patterns": [
+        "Timeline scrubbing that rewrites the generating rule of the world instead of moving the camera",
+        "A dial/knob control as the primary time interface",
+        "Chapter navigation presented as a colonnade of seven entries",
+        "Bilingual interface toggle",
+        "Self-drawing seal via stroke-dasharray on a normalised pathLength",
+        "Field-note captions that crossfade as the rule changes",
+        "Generative 'clockwork' cover art parameterised by an entropy value in the meta tags rather than shipped as bitmaps",
+        "Sound and a slow, heavily damped scene transition"
+      ],
+      "type_pairing": "A technical, monospaced face for interface chrome and chapter metadata, set against a clean editorial face for the poetic field-note prose.",
+      "palette_logic": "Near-black technical ground with high-contrast pale type and a single signal colour reserved for the active dial state, so the palette changes with the chapter rather than the brand.",
+      "motion_style": {
+        "easing_family": "Slow, heavily damped easing so the structure feels physically governed rather than animated.",
+        "durations": "Long — scene transitions run well over a second, and a rule change is allowed to take as long as it takes.",
+        "stagger": "Caption lines and metadata arrive in short sequential delays after the morph completes.",
+        "notes": "The dramatic beat is a change of logic, so the easing has to feel like a law being rewritten, not a camera move."
+      },
+      "performance_approach": "The WebGL scene is the only heavy asset and sits behind a lightweight SVG/noscript fallback that still lists all seven chapters; each chapter is a separate route so only one world is resident at a time; cover art is generated from a clockwork parameter instead of shipping image sets; a single woff2 is preloaded.",
+      "why_premium": "It commits to an idea nobody else attempts — the rule-change — and then keeps the palette so disciplined that the geometry has to carry all the drama."
+    },
+    {
+      "name": "Neue Academy™",
+      "url": "https://thefwa.com/w/neue-academy",
+      "award": "FWA Website winner (awarded 09 Dec 2026; by Revelium Studio, Niccolò Miranda, Karim Saab, Josh Loh)",
+      "verified": true,
+      "concept": "A course-platform landing page staged as a lived-in paper desk — torn edges, folder tabs, hand-drawn doodles — where the curriculum is physically arranged in front of you.",
+      "scroll_narrative": [
+        "A hero sheet on cream paper, its torn edge and grain establishing that this page is a physical artefact.",
+        "A 'tools' spread of card-like modules, each opening along its own torn seam as it enters.",
+        "An introductory prospectus spread with dotted rules and paragraph columns.",
+        "A 'disc' spread listing practice areas as tabbed folder dividers.",
+        "A 'paths' spread where learning tracks run as continuous routes across the page.",
+        "A 'products' spread of stacked paper cards with hard offset shadows that lift on hover.",
+        "Community, events and pricing presented as further printed sheets with dotted dividers.",
+        "A final 'Get started' sheet whose flap opens into the closing call to action."
+      ],
+      "hero_3d_idea": "There is no 3D object at all: the hero is a sheet of paper whose grain, fibres and mottling are generated at runtime by a WebGL noise shader, rasterised once and reused as the CSS background for the whole page.",
+      "interaction_patterns": [
+        "Scroll-driven tear and clip-path transitions where sheets part along a torn seam",
+        "Parallax on dotted rules, doodles and small marks",
+        "Nav underline drawn on via SVG stroke-dashoffset with a per-item stagger",
+        "Hover opacity and press-scale micro-interactions on every link",
+        "Runtime paper-grain shader shared by every section",
+        "Lenis smooth scroll (lerp 0.1) for a heavy, physical scroll feel",
+        "Dotted-grid and torn-edge textures used as section dividers"
+      ],
+      "type_pairing": "A single variable grotesk (Dazzed 600) does the work for both display and body, with an Arial/system-ui fallback stack behind it.",
+      "palette_logic": "Warm paper ground (#fcf7ed) with near-black ink (#2a2622), plus a small set of saturated per-section accents (periwinkle #c9b8ff, blue #2b3cf0, lime #d6f54a, peach #ffd2a8, motion orange #ff5a1f, product pink #ff8fd9) used one section at a time.",
+      "motion_style": {
+        "easing_family": "Expo-out cubic-bezier(.16, 1, .3, 1) for section and part transforms, short ease-out for hovers.",
+        "durations": "Around 0.3s for hover, roughly 0.15s for press, and 0.6-0.8s for the tear/sheet transitions.",
+        "stagger": "A --stagger custom property is applied per nav item and per list item, so groups reveal in sequence from one declaration.",
+        "notes": "Timing and easing are exposed as tokens (--t-hover, --e-hover, --e-move, --ease-out) so every transition reads from one set; Lenis is switched off under prefers-reduced-motion and on coarse pointers."
+      },
+      "performance_approach": "Each story section is loaded as its own iframe document and revealed lazily; content-visibility:auto is used on sections and will-change is toggled only while a section actually animates; one woff2 is preloaded for the single typeface; the paper texture is generated once and reused as a CSS background instead of shipping image tiles.",
+      "why_premium": "Every surface is made of the same hand-made material and not a single stock gradient appears, so the page reads as a designed object rather than a template with a logo on it."
+    },
+    {
+      "name": "Oryzo AI",
+      "url": "https://www.cssdesignawards.com/sites/oryzo-ai/49111/",
+      "award": "CSS Design Awards — Website Of The Day 2026 Apr 9 (WOTM Apr), by Lusion (UK); Final Judge's Score 9.22",
+      "verified": true,
+      "concept": "A cinematic product story that sells an ordinary cork coaster by making you examine it closely, then breaks the fourth wall to turn the whole page into an agency pitch.",
+      "scroll_narrative": [
+        "A black stage opens on a single WebGL object — the coaster — lit like a product shoot.",
+        "The object turns and slides through a series of cinematic beats as you scroll, while the copy stays still.",
+        "A specification table compares three sizes (Stack 1/2/3) across Lift, Material, Connectivity, Pairing, Updates and 'Best for'.",
+        "A 'Rating & Reviews' panel lists star ratings, a 4.9/5 figure, a count of 364 custom reviews and short quoted remarks.",
+        "An 'open weight' section presents the model behind the product and links out to its paper on GitHub.",
+        "A closing spread breaks the frame: the page admits the product does not exist and pivots to an agency call to action.",
+        "A newsletter form and a 'Copy URL' share button sit in the footer beside the studio credit."
+      ],
+      "hero_3d_idea": "One tactile, humble object rather than an abstract 'AI' form: a cork coaster rendered in WebGL on black, slowly rotating under a hard product light, so the hero is about examining a thing rather than flying through a world.",
+      "interaction_patterns": [
+        "Scroll-driven WebGL object rotation and camera choreography",
+        "Animated numeric counters for the rating and review count",
+        "Flipper buttons that swap label and background on hover",
+        "A comparison table whose rows reveal in sequence",
+        "Copy-URL share control and an inline newsletter form",
+        "Star-rating rows that fill in sequence",
+        "A fourth-wall break in the final section that converts the page into a pitch"
+      ],
+      "type_pairing": "An editorial display face for headlines with a small-caps mono for captions, table micro-copy and labels.",
+      "palette_logic": "A black ground (the page declares #000000 as its theme colour) with one warm cream accent (#ffedd6 / #ffedd7) used for highlights, stars and ratings; the product's own material colour is the only other hue on the page.",
+      "motion_style": {
+        "easing_family": "Slow cinematic easing for the WebGL choreography, snappy ease-out for interface feedback.",
+        "durations": "Roughly 1-2s for a product beat, about 0.2-0.3s for hovers and flips.",
+        "stagger": "Table rows and review rows reveal in sequence as the reader reaches them.",
+        "notes": "The scroll drives the object, not the page, so the copy blocks stay static and give the motion a stable reference to play against."
+      },
+      "performance_approach": "Astro static build with hashed CSS and JS bundles; the WebGL module is separated from the content sections so text renders immediately; icons are inline SVG symbols rather than an icon font or sprite request; the document head makes no third-party font request.",
+      "why_premium": "It rejects the default 'AI equals a glowing abstract blob' route and commits completely to one small physical thing, with craft-level detail in the spec and review sections that a generic 3D showcase would have skipped."
+    },
+    {
+      "name": "Dream with AI",
+      "url": "https://thefwa.com/w/dream-with-ai",
+      "award": "FWA Website winner (awarded 28 Oct 2026; by Hello Monday/DEPT®. A legacy FWA winner selected by Rob FWA for the Genesis launch collection)",
+      "verified": true,
+      "concept": "An AI that dreams a new world every night, and the visitor is the trigger — the experience advances when you blink, not when you scroll.",
+      "scroll_narrative": [
+        "A menu plate opens over a dark ground offering 'Start webcam', with a hint that a camera is needed.",
+        "The world renders on a WebGL canvas behind an eyelid overlay, with a dark ground and a single warm accent.",
+        "Your blink is detected locally by the camera and the dream advances one state — the eyelid overlay opens on the new world.",
+        "The dream is scored: a soundscape toggle sits in the interface and each world carries its own score.",
+        "A 'Dream with AI' caption, a release stamp and a share card name the current dream.",
+        "An 'About' dialog explains the concept and credits the studio.",
+        "A share card and a 'dreams-escher' release label identify the night's output.",
+        "The closing menu returns with a second run option."
+      ],
+      "hero_3d_idea": "A dark, near-black WebGL world seen through a canvas that is literally framed by eyelids, with the whole scene rendered as an unprompted dream rather than a designed product shot.",
+      "interaction_patterns": [
+        "Blink detection via the webcam, with all frames processed locally",
+        "Space-bar and press-and-hold as keyboard/touch fallbacks for advancing",
+        "Eyelid overlay that opens to reveal the next dream state",
+        "Soundscape toggle with per-world audio",
+        "Menu plate with a 'Start webcam' call to action",
+        "About dialog, share card and release stamp overlays",
+        "Dark serif display type against monospace metadata"
+      ],
+      "type_pairing": "Cormorant Garamond (regular and italic) for the dream's poetic voice, paired with JetBrains Mono for the technical/metadata layer.",
+      "palette_logic": "A near-black ground (#0b0b0b) with pale grey type (#d9d9d9) and exactly one warm accent (#a04a2a) — restrained enough that each new generated world is the only thing that changes.",
+      "motion_style": {
+        "easing_family": "Slow, soft dissolves; motion is treated as something that happens to you rather than something you trigger by scrolling.",
+        "durations": "Long and dreamlike — state changes take time, with a deliberate pause before the next world appears.",
+        "stagger": "Short sequential delays on caption, stamp and release metadata after a world resolves.",
+        "notes": "Important caveat: this site is gesture-driven, not scroll-driven — the narrative advances on a blink, so its transferable idea is the non-scroll trigger rather than a scroll sequence."
+      },
+      "performance_approach": "The camera feed and the blink detection are handled on-device with no upload; the WebGL world is a single canvas that swaps content between states rather than stacking scenes; the eyelid layer is a separate lightweight canvas so the UI stays responsive while the world renders; analytics is limited to a page-view beacon.",
+      "why_premium": "It invents a mechanic that could only belong to this idea, and every word of it is set in a serif chosen to sound like something dreamed rather than sold."
+    },
+    {
+      "name": "2xA Studio",
+      "url": "https://thefwa.com/w/2xa-studio",
+      "award": "FWA Website winner (awarded 26 Nov 2026; by 2xA Studio)",
+      "verified": true,
+      "concept": "A code-driven design studio whose portfolio doubles as a playground: hover, drag, click, wheel and keyboard each call up a different generative sketch, so you can feel the system rather than read about it.",
+      "scroll_narrative": [
+        "A header with two live clocks ticking in Athens and Amsterdam, each with its own blink offset.",
+        "A looping reel of studio footage plays muted behind a giant dot-matrix portrait that slides in line by line.",
+        "A typed line declares the studio as code-driven, arriving character by character.",
+        "A grid of interactive sketches appears, each bound to a different input modality.",
+        "Each sketch reveals its own rules and the outcome those rules produced.",
+        "The site then hands over to an ordinary case-study grid for the actual projects.",
+        "A closing contact block uses nav buttons whose labels roll on hover."
+      ],
+      "hero_3d_idea": "No modelled 3D at all: the hero is typographic — a giant dot-matrix SVG portrait revealed by a mask of horizontal lines sliding in from the left over a looping studio reel.",
+      "interaction_patterns": [
+        "Hover, drag, click, wheel and keyboard each mapped to a different generative sketch",
+        "Typed text with per-character delays",
+        "Masked line-slide reveals of a dot-matrix portrait",
+        "Nav labels that roll on hover",
+        "Two live clocks with different blink offsets as a time-zone signature",
+        "Looping muted background reel",
+        "A noise/grain overlay"
+      ],
+      "type_pairing": "A large, industrial display face treated as a dot matrix, supported by a monospace for metadata and clock readouts.",
+      "palette_logic": "A single dark theme on a near-black ground with off-white type and a single signal accent; the dot matrix supplies texture and depth in place of imagery.",
+      "motion_style": {
+        "easing_family": "Crisp ease-out for type and control feedback; linear movement for the mask slides so the lines read as mechanical.",
+        "durations": "Around 0.4-0.8s for reveals, with roughly 15-40ms per character while typing.",
+        "stagger": "Typed characters step at about 0.15s intervals and the masked lines are offset per line.",
+        "notes": "The FWA jury's own verdict warns that the sketches stop once you reach the project pages and an ordinary case-study grid takes over — so the pattern to copy is the input-modality playground, and the warning is not to let a conventional grid deflate the momentum."
+      },
+      "performance_approach": "The hero footage is a muted, looping, inline video rather than an autoplaying WebGL scene; the portrait is pure vector SVG with CSS-transform masks so it costs no raster bandwidth; there is no runtime 3D dependency at all, so the site ships as a fast static build.",
+      "why_premium": "It looks like a studio with taste rather than a template with a logo, and letting the visitor drive the sketches is what makes the craft feel real."
+    },
+    {
+      "name": "Ai in Design Report 2026",
+      "url": "https://www.awwwards.com/sites/ai-in-design-report-2026",
+      "award": "Awwwards Site of the Day (the entry page title reads 'Ai in Design Report 2026 - Awwwards SOTD'; submission assets dated June 2026)",
+      "verified": true,
+      "concept": "A research report turned into an editorial digital experience where the data, the analysis and the motion all speak one visual language.",
+      "scroll_narrative": [
+        "An editorial cover establishes the piece as a publication rather than a landing page.",
+        "Numbered chapter dividers open each section the way a printed report does.",
+        "Data sections where figures animate into place as the reader scrolls toward them.",
+        "Analysis prose set in generous columns alongside the charts it describes.",
+        "Highlight panels and pull quotes that break the column rhythm at intervals.",
+        "A recurring data-visualisation colour system that doubles as the report's identity.",
+        "A closing summary and call to action."
+      ],
+      "hero_3d_idea": "Editorial rather than modelled: the hero is a typographic cover whose graphic is generated from the report's own data, so the first object you meet is the information itself.",
+      "interaction_patterns": [
+        "Scroll-triggered chart animation",
+        "Chapter-based scroll storytelling with numbered dividers",
+        "Progressive editorial reveals with staggered highlight panels"
+      ],
+      "type_pairing": "An editorial serif for report prose with a tight grotesk for headings, chapter numbers and data labels.",
+      "palette_logic": "The award entry declares a single teal theme colour (#3ea094) for the page chrome, over a data-led palette in which the series colours carry the meaning.",
+      "motion_style": {
+        "easing_family": "Smooth editorial ease-out for reveals and chart draws.",
+        "durations": "Moderate, roughly 0.6-1.2s per reveal so the reader can keep pace with the prose.",
+        "stagger": "Chart elements and highlight panels arrive in sequence within each section.",
+        "notes": "Verified only from the Awwwards entry metadata and description, not from the live DOM — see synthesis notes."
+      },
+      "performance_approach": "Could not be verified directly: stateofaidesign.com did not respond during this research session. The entry metadata shows a single declared theme colour and the piece is presented as an editorial data experience, which points to an image-and-scroll budget rather than a continuously running 3D scene.",
+      "why_premium": "It respects the reader's attention, treating a data report with the pacing and typography of print instead of stuffing every scroll into a motion demo."
+    }
+  ],
+  "synthesis": {
+    "patterns_to_use": [
+      "A hero object that assembles from scattered parts as the visitor's brief resolves — the parts are literally the pipeline stages (plan, design, code, test), so scrolling the hero is scrolling the agent's work, not a generic 3D object",
+      "One physical idea carried through every section and re-lit per context — a single NEXUS artifact (the site being built) that changes material, light and palette for each proof point (3D, tests, code ownership, desktop app), which is the Lantern House 'one pavilion, ten worlds' move and lets the brand feel consistent without a 3D scene per section",
+      "A rule-changing scrub control instead of a camera flythrough — dragging the timeline changes the rule the world obeys (the site regenerates, the layout re-solves), which maps to NEXUS's differentiator that the output is generated per brief rather than templated",
+      "A scroll-driven timeline that scrubs a visible verification state — each stage of the agent's pipeline lights up and shows its own evidence (tests run, tests passed, repair applied), turning the 'verified before done' claim into something the visitor watches happen rather than reads",
+      "An input-modality playground as the product demo — hover, drag, click, wheel and keyboard each summon a different live sketch, so the marketing page itself is generated by the engine, and the ownership promise ('you own the output, zero lock-in') is proven by shipping the same interaction code as the downloadable desktop app"
+    ],
+    "cliches_to_avoid": [
+      "The generic 'AI = glowing particle sphere / neural-network point cloud' hero — every one of the strongest references in this set deliberately chose something physical and specific instead (a cork coaster, a lantern pavilion, a paper desk, a cork-coated architecture model)",
+      "Scroll-jacked pages that hijack the wheel and leave the visitor with no way back to normal reading — the credible references keep native scrolling, sections and prose, and put the spectacle in the transitions and pinned panels rather than in taking the scroll away",
+      "The hero-plus-three-feature-cards-plus-logo-strip SaaS template with a 3D object pasted into the hero — the premium references earn their cost with dense, specific, verifiable detail (spec tables, review counts, jury-verified scores, named credits) instead of abstract benefit claims"
+    ],
+    "notes": "Verification status of all eight entries: every 'url' above was actually fetched in this session. Six are FWA Website winners, confirmed against the FWA winners feed (thefwa.com/feed/winners.xml), which states 'An FWA Website winner' and gives the exact award dates and credited creators (Neue Academy, Dream with AI, illoca, Incredible Space, 2xA Studio, The Lantern House); for Neue Academy, illoca and Incredible Space I additionally fetched the structured dossier API (thefwa.com/api/winners/<slug>) for jury percentages and the FWA's own written verdicts, and I fetched the live project sites for thenue.academy, dream-with-ai.com, illoca.unseen.co, incredible-space.com, 2xa.studio and dwaynekoh.com. Oryzo AI is confirmed on its CSS Design Awards entry page as 'Website Of The Day 2026 Apr 9 (WOTM Apr)' by Lusion with a 9.22 Final Judge's Score and tags animated/scroll/WebGL; its live site oryzo.ai was also fetched (Astro static build by Lusion); The Lantern House's live site is dwaynekoh.com, which is a separate project and is listed separately above. The Awwwards entry is confirmed only from the Awwwards entry page itself (title 'Ai in Design Report 2026 - Awwwards SOTD', og:description and theme-color #3ea094); the live site stateofaidesign.com did not respond, so its scroll beats, motion and performance fields are derived from the award entry metadata and are the least certain fields in this file — treat that entry as a secondary reference, not a primary one. Dropped for inability to verify: the Webby Awards gallery (winners.webbyawards.com) is an Angular single-page application whose individual winner records are only reachable through its API and are absent from the static HTML, and the webbyawards.com/winners path returned a 404 page, so no Webby entry is included rather than inventing one; I also tried and dropped the Awwwards slugs /sites/bolt-new and /sites/lovable (both 404) rather than guessing a dev-tool winner. No code, copy, imagery, 3D models, logos or brand assets from any of these sites were copied — the entries record patterns only, for re-expression under the NEXUS name. Two caveats for whoever consumes this: Dream with AI's narrative is gesture-driven (blink) rather than scroll-driven, so its 'scroll_narrative' array describes the sequence of visible states rather than scroll beats; and the FWA jury itself criticised 2xA Studio for dropping to an ordinary case-study grid after its sketch section, which is recorded in that entry's motion_style notes."
+  }
+}

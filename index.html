@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NEXUS — describe a site, get a built and verified one</title>
+  <meta name="description" content="NEXUS turns a sentence into a designed, coded and tested website with real 3D and scroll choreography. Eleven QA gates run before a build is called done, and the source is yours." />
+  <meta name="theme-color" content="#05080f" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NEXUS — describe a site, get a built and verified one" />
+  <meta property="og:description" content="A sentence in, a designed, coded, tested website out — with real 3D and scroll choreography, and no lock-in." />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="./assets/nexus-mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://esm.sh" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/intertight/v9/NGSwv5HMAFg6IuGlBNMjxLsH8ahuQ2e8.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbv2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKwBNntkaToggR7BYRbKPxDcwgknk-4.woff2" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=optional" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "gsap": "https://esm.sh/gsap@3.12.5",
+      "gsap/ScrollTrigger": "https://esm.sh/gsap@3.12.5/ScrollTrigger",
+      "lenis": "https://esm.sh/lenis@1.1.13",
+      "three": "https://esm.sh/three@0.166.1"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-nav" data-nav>
+    <div class="wrap site-nav__inner">
+      <a class="brand" href="#top" aria-label="NEXUS home">
+        <img class="brand__mark" src="./assets/nexus-mark.svg" alt="" width="28" height="28" fetchpriority="high" decoding="async" />
+        <span class="brand__word">NEXUS</span>
+      </a>
+      <nav class="site-nav__links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#templates">Templates</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#numbers">Numbers</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn btn--ghost site-nav__cta" href="[PLACEHOLDER_RELEASE_URL]">Get the app</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <header id="hero-1" data-section="hero" class="hero" data-hero>
+      <div class="wrap hero__inner">
+        <p class="eyebrow" data-hero-eyebrow>Web platform + Windows desktop</p>
+        <h1 class="hero__title" data-split>Describe the site. NEXUS builds it and proves it.</h1>
+        <p class="hero__lede" data-hero-eyebrow>One sentence becomes a designed, coded and tested website — with real 3D and scroll choreography, not a template wearing your logo. Eleven QA gates run before a build is called done, and the source is yours.</p>
+        <div class="hero__actions" data-hero-eyebrow>
+          <a class="btn btn--primary" href="[PLACEHOLDER_RELEASE_URL]">Get the Windows app</a>
+          <a class="btn btn--ghost" href="#pipeline">See the pipeline</a>
+        </div>
+        <figure class="prompt-card" data-hero-media>
+          <figcaption class="prompt-card__label">Try it</figcaption>
+          <div class="prompt-input">
+            <input class="prompt-input__field" type="text" placeholder="Build a landing page for my skincare brand that drives sales" aria-label="Describe your website" />
+            <div class="prompt-input__row">
+              <label class="toggle"><input type="checkbox" checked /> <span>3D Mode</span></label>
+              <button class="prompt-input__mic" type="button" aria-label="Speech to text">🎤 Speech to text</button>
+              <button class="btn btn--primary prompt-input__send" type="button">Send</button>
+            </div>
+          </div>
+          <p class="prompt-card__note">Award-level sites with 3D, motion and scroll storytelling.</p>
+        </figure>
+      </div>
+    </header>
+
+    <section id="build" data-section="product-3d" class="stage" data-3d-stage aria-labelledby="build-title">
+      <canvas class="stage__canvas" data-webgl role="img" aria-labelledby="build-desc"></canvas>
+      <p class="sr-only" id="build-desc">A field of scattered light fragments resolves into a wireframe of a finished web page as the section scrolls: a header bar, a hero block, a three-column body and a footer.</p>
+      <div class="stage__fallback" data-webgl-fallback>
+        <img src="./assets/hero-poster.svg" alt="Wireframe of a finished web page: a header bar, a hero block, a three-column body and a footer, drawn in blue lines." width="720" height="480" loading="lazy" decoding="async" />
+      </div>
+      <div class="wrap stage__copy">
+        <span class="eyebrow">The build</span>
+        <h2 id="build-title">Intent arrives scattered. It leaves as structure.</h2>
+        <p>Scroll this section: fragments resolve into the wireframe of the page NEXUS is building. The camera path is the build sequence — gather, assemble, lock.</p>
+      </div>
+    </section>
+
+    <section id="pipeline" data-section="pipeline" class="chapter" data-pin aria-labelledby="pipeline-title">
+      <div class="chapter__stage wrap">
+        <div class="chapter__rail" aria-hidden="true"><span data-progress></span></div>
+        <h2 class="sr-only" id="pipeline-title">The NEXUS pipeline</h2>
+        <article class="chapter__panel" data-panel>
+          <span class="eyebrow">01 — Plan</span>
+          <h2>A sentence becomes a plan.</h2>
+          <p>Intake, sitemap, design brief and the component registry are resolved before a line of code is written. Layout archetype, camera language, palette strategy, type pairing and motion intensity are chosen here, so recent projects cannot look alike.</p>
+        </article>
+        <article class="chapter__panel" data-panel>
+          <span class="eyebrow">02 — Build</span>
+          <h2>Design, copy and code are written together.</h2>
+          <p>The model writes the palette, the type and the copy in one pass. The generator then emits plain HTML, CSS and JavaScript — including the 3D scene and the scroll choreography that drives it.</p>
+        </article>
+        <article class="chapter__panel" data-panel>
+          <span class="eyebrow">03 — Verify</span>
+          <h2>Eleven gates, then a repair loop.</h2>
+          <p>Structure, content and accessibility gates run against the generated output. A build that fails is repaired and re-checked — it is never handed over with a warning banner attached.</p>
+        </article>
+        <article class="chapter__panel" data-panel>
+          <span class="eyebrow">04 — Own</span>
+          <h2>You keep everything.</h2>
+          <p>The exported project is plain source that installs, builds and runs without the NEXUS runtime. Bring your own model key, or point the build at a local model on your own machine.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" data-section="how-it-works" class="section" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="eyebrow">How it works</p>
+        <h2 id="how-title" class="mask"><span data-reveal>From one sentence to a live site</span></h2>
+      </div>
+      <div class="wrap how-grid">
+        <article class="how-step">
+          <span class="how-step__num">01</span>
+          <h3>Describe your business</h3>
+          <p>Tell NEXUS what you do. It plans the pages, writes the copy, picks the visuals and designs every section in minutes.</p>
+        </article>
+        <article class="how-step">
+          <span class="how-step__num">02</span>
+          <h3>Edit anything easily</h3>
+          <p>Ask the AI for any change, or click any text or image and edit it like a document. No code required.</p>
+        </article>
+        <article class="how-step">
+          <span class="how-step__num">03</span>
+          <h3>Launch your website</h3>
+          <p>Publish on a free domain or your own, with secure hosting and SEO already set up. SSL is automatic.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="templates" data-section="templates" class="section" aria-labelledby="tpl-title">
+      <div class="wrap">
+        <p class="eyebrow">Templates</p>
+        <h2 id="tpl-title" class="mask"><span data-reveal>Pick a template to start from</span></h2>
+        <p class="tpl-lede">Start from a prebuilt structure, or describe your own. Every template is editable.</p>
+      </div>
+      <div class="wrap tpl-grid">
+        <article class="tpl-card"><div class="tpl-card__thumb" style="background:linear-gradient(135deg,#1a2a4a,#4c8dff)"></div><h3>Soda Brand</h3><a class="btn btn--ghost" href="#cta">View template</a></article>
+        <article class="tpl-card"><div class="tpl-card__thumb" style="background:linear-gradient(135deg,#2a1a1a,#ff4d2e)"></div><h3>Premium Headphones</h3><a class="btn btn--ghost" href="#cta">View template</a></article>
+        <article class="tpl-card"><div class="tpl-card__thumb" style="background:linear-gradient(135deg,#0a1a14,#1f9d8b)"></div><h3>Racing Driver</h3><a class="btn btn--ghost" href="#cta">View template</a></article>
+        <article class="tpl-card"><div class="tpl-card__thumb" style="background:linear-gradient(135deg,#1c1310,#b5532f)"></div><h3>Coffee Shop</h3><a class="btn btn--ghost" href="#cta">View template</a></article>
+        <article class="tpl-card"><div class="tpl-card__thumb" style="background:linear-gradient(135deg,#12101c,#7c5cff)"></div><h3>Web Agency</h3><a class="btn btn--ghost" href="#cta">View template</a></article>
+        <article class="tpl-card"><div class="tpl-card__thumb" style="background:linear-gradient(135deg,#101210,#8f9a8a)"></div><h3>Architecture Studio</h3><a class="btn btn--ghost" href="#cta">View template</a></article>
+      </div>
+      <div class="wrap"><a class="btn btn--primary" href="#cta" style="margin-top:24px">Explore more templates</a></div>
+    </section>
+
+    <section id="capabilities" data-section="feature-bento" class="section" aria-labelledby="cap-title">
+      <div class="wrap">
+        <p class="eyebrow">Capabilities</p>
+        <h2 id="cap-title" class="mask"><span data-reveal>Six things that make the output different</span></h2>
+      </div>
+
+      <div class="wrap bento">
+        <article class="tile tile--hero">
+          <div class="terminal" role="img" aria-label="A build log ending with the status ready, eleven checks passed, in three point eight seconds.">
+            <p class="terminal__line terminal__line--muted">nexus ▸ build "aluminium lighting studio"</p>
+            <p class="terminal__line">plan<span class="terminal__ok">✓</span> sitemap · 6 sections</p>
+            <p class="terminal__line">design<span class="terminal__ok">✓</span> palette, type, camera path</p>
+            <p class="terminal__line">copy<span class="terminal__ok">✓</span> model written</p>
+            <p class="terminal__line">code<span class="terminal__ok">✓</span> 10 files</p>
+            <p class="terminal__line">checks<span class="terminal__ok">✓</span> 11/11</p>
+            <p class="terminal__line terminal__line--ok">ready in 3.8 s</p>
+          </div>
+        </article>
+        <article class="tile">
+          <h3>3D-native generation</h3>
+          <p>Scroll cinematics, animated products and particle fields are generated, not hand-added later. Each scene runs under a triangle, draw-call and payload budget, and phones get a lighter scene rather than a scaled-down one.</p>
+        </article>
+        <article class="tile">
+          <h3>Verified builds</h3>
+          <p>A build is not done when the code exists. Eleven gates run on the generated output, failures go back through a repair loop, and every run is logged with the evidence attached.</p>
+        </article>
+        <article class="tile">
+          <h3>Real application output</h3>
+          <p>Generated apps can include a database schema, authentication, roles, uploads and admin surfaces — generated together with the front end and typechecked as part of the build.</p>
+        </article>
+        <article class="tile">
+          <h3>Your model, your key</h3>
+          <p>Route a build to a hosted provider, to your own OpenAI-compatible endpoint, or to a local model on your machine. Keys stay in your environment, never inside the app.</p>
+        </article>
+        <article class="tile">
+          <h3>One Windows executable</h3>
+          <p>The desktop app ships as a single file with its runtime inside. It builds on your machine, writes sites to a local folder and serves them to you without a cloud round trip.</p>
+        </article>
+        <article class="tile">
+          <h3>Zero lock-in</h3>
+          <p>Export the project and it installs, builds and runs with no NEXUS runtime present. The output is source you can read, not a project only this tool can open.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="numbers" data-section="stats" class="section" aria-labelledby="numbers-title">
+      <div class="wrap">
+        <p class="eyebrow">Measured, not promised</p>
+        <h2 id="numbers-title" class="mask"><span data-reveal>Numbers from recorded runs</span></h2>
+      </div>
+      <div class="wrap stats">
+        <div class="stat">
+          <span class="stat__value" data-count="3.2" data-count-max="8.3" data-suffix=" s">3.2–8.3 s</span>
+          <span class="stat__label">prompt to a site that passes every gate, across three live runs</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" data-count="11" data-suffix="/11">11/11</span>
+          <span class="stat__label">QA gates passed on every recorded run, with no manual repair</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" data-count="86" data-suffix=" MB">86 MB</span>
+          <span class="stat__label">the whole Windows desktop app, runtime included</span>
+        </div>
+        <div class="stat">
+          <span class="stat__value" data-count="0" data-suffix="">0</span>
+          <span class="stat__label">runtime dependencies in an exported project</span>
+        </div>
+      </div>
+      <div class="wrap">
+        <p class="source-note">Measured on the development machine. Run logs and gate output are kept in the repository under <span class="mono">docs/evidence/</span>.</p>
+      </div>
+    </section>
+
+    <section id="faq" data-section="faq" class="section" aria-labelledby="faq-title">
+      <div class="wrap wrap--narrow">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title" class="mask"><span data-reveal>The objections worth answering</span></h2>
+        <div class="faq">
+          <details class="faq__item">
+            <summary>Do I need a model key?</summary>
+            <p>No single vendor is locked in. Bring your own key for a hosted provider, or point NEXUS at a local OpenAI-compatible endpoint — Ollama, llama.cpp or LM Studio — and build with the network unplugged.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Does it run on a Mac?</summary>
+            <p>The desktop app is Windows-first today: one executable with the runtime inside. The web platform runs in any browser, and the exported projects are plain HTML, CSS and JavaScript.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Is the 3D real, or a theme?</summary>
+            <p>Real. Scenes, scroll choreography and particles are generated as part of the build and shipped under enforced budgets. There is a no-WebGL fallback and a calm static path for reduced-motion visitors.</p>
+          </details>
+          <details class="faq__item">
+            <summary>What exactly do I own?</summary>
+            <p>The exported project. It installs with a plain install and build command and runs without any NEXUS runtime present. Nothing in the output depends on this tool to keep working.</p>
+          </details>
+          <details class="faq__item">
+            <summary>How is this different from a template builder?</summary>
+            <p>Each build picks its own layout archetype, camera language, palette strategy, type pairing and motion intensity. A layout fingerprint rejects near-duplicates against your recent projects.</p>
+          </details>
+          <details class="faq__item">
+            <summary>Can I edit one thing without losing the rest?</summary>
+            <p>Yes. Edits are scoped to the node you selected — the editor validates the patch scope and rejects anything that reaches outside it, and every change is undoable.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="cta" data-section="cta" class="section cta" aria-labelledby="cta-title">
+      <div class="wrap wrap--narrow">
+        <p class="eyebrow">Next step</p>
+        <h2 id="cta-title">Describe it. Get the build.</h2>
+        <p class="cta__support">Download the desktop app, write one sentence, and watch the plan, the code and the checks happen in front of you.</p>
+        <a class="magnetic" data-magnetic href="[PLACEHOLDER_RELEASE_URL]">
+          <span class="magnetic__label">Get the Windows app</span>
+        </a>
+        <p class="cta__note">The build runs on your machine. Nothing is uploaded to render the page you are reading.</p>
+      </div>
+      <div class="cursor" data-cursor aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <footer class="section site-footer" id="footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <a class="brand" href="#top">
+          <img class="brand__mark" src="./assets/nexus-mark.svg" alt="" width="24" height="24" loading="lazy" decoding="async" />
+          <span class="brand__word">NEXUS</span>
+        </a>
+        <p class="site-footer__tag">Describe a site. Get a built and verified one.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h2 class="site-footer__heading">Product</h2>
+        <ul>
+          <li><a href="#pipeline">Pipeline</a></li>
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#numbers">Numbers</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Repository">
+        <h2 class="site-footer__heading">Repository</h2>
+        <ul>
+          <li><a href="#capabilities">Architecture decisions</a></li>
+          <li><a href="#numbers">Run logs</a></li>
+          <li><a href="#faq">Licences</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap site-footer__base">
+      <p>© 2026 NEXUS Web Studio.</p>
+      <p class="mono">Windows-first · Three.js · Lenis</p>
+    </div>
+  </footer>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
